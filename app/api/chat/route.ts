@@ -23,7 +23,6 @@ export async function POST(req: Request) {
 
   // Convert UI messages to model messages
   const modelMessages = convertToModelMessages(messages);
-  console.log("Model Messages:", modelMessages);
 
   const stream = await deleteAgent.stream(modelMessages, {
     stopWhen: stepCountIs(5),

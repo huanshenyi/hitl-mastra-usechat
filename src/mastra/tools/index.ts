@@ -19,7 +19,6 @@ export const conditionalDeleteTool = createTool({
     execute: async ({ context, mastra, suspend, resumeData }) => {
         const { count, table } = context;
         const logger = mastra?.logger;
-        console.log("resumeData", resumeData)
 
         // 条件付き承認: 10件以下は承認不要、11件以上は承認が必要
         if (count > 10 && !resumeData) {
